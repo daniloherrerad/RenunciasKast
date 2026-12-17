@@ -81,11 +81,9 @@
   .tracker .strip{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid #3a2f80;position:relative;z-index:1}
   .tracker .strip .sn{font-weight:800;font-size:32px;line-height:1}
   .tracker .strip .sl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a99fe0;margin-top:5px}
-  .method-bar{background:var(--lav);border-bottom:1px solid #ece9f7}
-  .method-bar .wrap{padding-top:12px;padding-bottom:12px;font-size:13.5px;line-height:1.5;color:#4a4370}
-  .method-bar b{color:var(--indigo)}
-  .method-bar a{color:var(--indigo);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--mid);white-space:nowrap}
-  .method-bar a:hover{border-bottom-color:var(--indigo)}
+  .alert-bar{background:#c62828;color:#fff}
+  .alert-bar .wrap{padding-top:13px;padding-bottom:13px;font-size:15px;line-height:1.45;text-align:center;font-weight:600}
+  .alert-bar b{font-weight:800;letter-spacing:.02em}
 
   .changetracker{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:20px 24px;text-align:center}
   .ct-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
@@ -210,9 +208,9 @@
   </div>
 </header>
 
-<!-- METODOLOGÍA -->
-<div class="method-bar">
-  <div class="wrap"><b>Cómo contamos.</b> Ministros, subsecretarios, seremis y delegados que dejaron su cargo, incluidos los cambios de puesto y los nombramientos oficiales que se cayeron. No cuenta quien conserva su cargo principal (Claudio Alvarado dejó la Segegob, pero sigue en Interior), ni quien solo figura en trascendidos: Juana Nazal, informada por la prensa para Vivienda, nunca fue oficializada. Cada caso enlaza a su fuente. <a href="#builderToggle" id="methodLink">Arma tu propio conteo ↓</a></div>
+<!-- ALERTA -->
+<div class="alert-bar">
+  <div class="wrap"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.</div>
 </div>
 
 <!-- TRACKER -->
@@ -560,11 +558,6 @@ builderToggle.addEventListener('click', ()=>{
   const show=builderBody.hidden;
   builderBody.hidden=!show;
   builderToggle.setAttribute('aria-expanded', show?'true':'false');
-});
-document.getElementById('methodLink').addEventListener('click', e=>{
-  e.preventDefault();
-  if(builderBody.hidden) builderToggle.click();
-  builderToggle.scrollIntoView({behavior:'smooth', block:'start'});
 });
 // Secciones largas: cerradas por defecto, con botón para abrirlas
 function bindSecToggle(btnId, bodyId, txtId, nombre){
