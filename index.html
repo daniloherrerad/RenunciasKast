@@ -236,7 +236,7 @@
         <div class="ct-cell"><div class="ct-n" id="cMins">00</div><div class="ct-l">min</div></div>
         <div class="ct-cell"><div class="ct-n" id="cSecs">00</div><div class="ct-l">seg</div></div>
       </div>
-      <div class="ct-note"><span class="nowrap">Desde la salida del ministro del Trabajo,</span><br class="mbr"> 17 de diciembre a las 10:09 hrs.</div>
+      <div class="ct-note"><span class="nowrap">Desde la salida del ministro del Trabajo,</span><br class="mbr"> 17 de diciembre a las 10:07 hrs.</div>
     </div>
   </div>
 </header>
@@ -533,7 +533,7 @@ render();
 // "UN CAMBIO CADA X DÍAS" y "SIN CAMBIOS" — ambos en vivo, recalculados cada segundo contra la hora actual.
 // Actualizar ÚLTIMO_CAMBIO (fecha y hora) cada vez que se agregue una salida nueva a D.
 const INICIO_GOBIERNO=new Date(2026,2,11); // 11 mar 2026, asunción del gobierno
-const ULTIMO_CAMBIO=new Date(2026,11,17,10,9,0); // 17 dic 2026, 10:09 — salida ministro del Trabajo (Rau)
+const ULTIMO_CAMBIO=new Date(2026,11,17,10,7,0); // 17 dic 2026, 10:07 — salida ministro del Trabajo (Rau)
 const totalCambios=D.filter(d=>d.sk>0).length;
 function tickCounter(){
   const now=new Date();
