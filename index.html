@@ -84,6 +84,9 @@
   .alert-bar{background:#c62828;color:#fff}
   .alert-bar .wrap{padding-top:13px;padding-bottom:13px;font-size:15px;line-height:1.45;text-align:center;font-weight:600}
   .alert-bar b{font-weight:800;letter-spacing:.02em}
+  .alert-clock{display:block;margin-top:4px;font-size:min(30px,6.6vw);white-space:nowrap;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+  .alert-clock[hidden]{display:none}
+  .alert-clock small{font-size:.55em;font-weight:600;margin-left:3px}
 
   .changetracker{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:20px 24px;text-align:center}
   .ct-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
@@ -210,7 +213,7 @@
 
 <!-- ALERTA -->
 <div class="alert-bar">
-  <div class="wrap"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.</div>
+  <div class="wrap"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.<span class="alert-clock" id="alertClock" hidden></span></div>
 </div>
 
 <!-- TRACKER -->
@@ -533,6 +536,21 @@ render();
 // "UN CAMBIO CADA X DÍAS" y "SIN CAMBIOS" — ambos en vivo, recalculados cada segundo contra la hora actual.
 // Actualizar ÚLTIMO_CAMBIO (fecha y hora) cada vez que se agregue una salida nueva a D.
 const INICIO_GOBIERNO=new Date(2026,2,11); // 11 mar 2026, asunción del gobierno
+// Cuenta regresiva del cambio de gabinete (hora de Chile)
+(function(){
+  const el=document.getElementById('alertClock');
+  if(!el) return;
+  const meta=new Date('2026-12-18T08:00:00-03:00').getTime();
+  const dos=n=>String(n).padStart(2,'0');
+  function tic(){
+    const s=Math.floor((meta-Date.now())/1000);
+    if(s<=0){el.hidden=true;return;}
+    el.hidden=false;
+    el.innerHTML='⏱ Faltan '+dos(Math.floor(s/3600))+'<small>hrs</small> '+dos(Math.floor(s/60)%60)+'<small>min</small> '+dos(s%60)+'<small>seg</small>';
+    setTimeout(tic,1000);
+  }
+  tic();
+})();
 const ULTIMO_CAMBIO=new Date(2026,11,17,10,7,0); // 17 dic 2026, 10:07 — salida ministro del Trabajo (Rau)
 const totalCambios=D.filter(d=>d.sk>0).length;
 function tickCounter(){
