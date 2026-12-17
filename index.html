@@ -213,7 +213,7 @@
 
 <!-- ALERTA -->
 <div class="alert-bar">
-  <div class="wrap"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.<span class="alert-clock" id="alertClock" hidden></span></div>
+  <div class="wrap"><span id="alertText"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.</span><span class="alert-clock" id="alertClock" hidden></span></div>
 </div>
 
 <!-- TRACKER -->
@@ -544,7 +544,11 @@ const INICIO_GOBIERNO=new Date(2026,2,11); // 11 mar 2026, asunción del gobiern
   const dos=n=>String(n).padStart(2,'0');
   function tic(){
     const s=Math.floor((meta-Date.now())/1000);
-    if(s<=0){el.hidden=true;return;}
+    if(s<=0){
+      el.hidden=true;
+      document.getElementById('alertText').innerHTML='<b>ALERTA: CAMBIO DE GABINETE EN PROCESO</b>';
+      return;
+    }
     el.hidden=false;
     el.innerHTML='⏱ Faltan '+dos(Math.floor(s/3600))+'<small>hrs</small> '+dos(Math.floor(s/60)%60)+'<small>min</small> '+dos(s%60)+'<small>seg</small>';
     setTimeout(tic,1000);
