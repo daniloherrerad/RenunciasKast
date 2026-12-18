@@ -20,13 +20,13 @@
 <meta property="og:url" content="https://renunciaskast.cl/">
 <meta property="og:title" content="Renuncias Kast · Registro de salidas del gobierno">
 <meta property="og:description" content="Registro de renuncias, ceses, cambios de puesto y nombramientos fallidos del gobierno de José Antonio Kast: ministros, subsecretarios y seremis.">
-<meta property="og:image" content="https://renunciaskast.cl/og-image.png?v=65">
+<meta property="og:image" content="https://renunciaskast.cl/og-image.png?v=64a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Renuncias Kast · Registro de salidas del gobierno">
 <meta name="twitter:description" content="Registro de renuncias, ceses, cambios de puesto y nombramientos fallidos del gobierno de José Antonio Kast.">
-<meta name="twitter:image" content="https://renunciaskast.cl/og-image.png?v=65">
+<meta name="twitter:image" content="https://renunciaskast.cl/og-image.png?v=64a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -81,12 +81,11 @@
   .tracker .strip{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid #3a2f80;position:relative;z-index:1}
   .tracker .strip .sn{font-weight:800;font-size:32px;line-height:1}
   .tracker .strip .sl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a99fe0;margin-top:5px}
-  .alert-bar{background:#c62828;color:#fff}
-  .alert-bar .wrap{padding-top:13px;padding-bottom:13px;font-size:15px;line-height:1.45;text-align:center;font-weight:600}
-  .alert-bar b{font-weight:800;letter-spacing:.02em}
-  .alert-clock{display:block;margin-top:4px;font-size:min(30px,6.6vw);white-space:nowrap;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
-  .alert-clock[hidden]{display:none}
-  .alert-clock small{font-size:.55em;font-weight:600;margin-left:3px}
+  .method-bar{background:var(--lav);border-bottom:1px solid #ece9f7}
+  .method-bar .wrap{padding-top:12px;padding-bottom:12px;font-size:13.5px;line-height:1.5;color:#4a4370}
+  .method-bar b{color:var(--indigo)}
+  .method-bar a{color:var(--indigo);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--mid);white-space:nowrap}
+  .method-bar a:hover{border-bottom-color:var(--indigo)}
 
   .changetracker{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:20px 24px;text-align:center}
   .ct-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
@@ -211,9 +210,8 @@
   </div>
 </header>
 
-<!-- ALERTA -->
-<div class="alert-bar">
-  <div class="wrap"><span id="alertText"><b>ALERTA DE CAMBIO DE GABINETE:</b> Viernes 18 de diciembre, 08.00 hrs.</span><span class="alert-clock" id="alertClock" hidden></span></div>
+<div class="method-bar">
+  <div class="wrap"><b>Cómo contamos.</b> Ministros, subsecretarios, seremis y delegados que dejaron su cargo, incluidos los cambios de puesto a un cargo de distinto rango y los nombramientos oficiales que se cayeron. No cuenta quien conserva su cargo principal (Claudio Alvarado dejó la Segegob, pero sigue en Interior; Daniel Mas dejó Economía, pero sigue en Minería), ni quien pasa a otro cargo de igual rango (Ximena Rincón, de Energía a Economía; Natalia Aguilar, de la Subsecretaría de Vivienda a la de la Segegob), ni quien solo figura en trascendidos: Juana Nazal, informada por la prensa para Vivienda, nunca fue oficializada. Cada caso enlaza a su fuente. <a href="#builderToggle" id="methodLink">Arma tu propio conteo ↓</a></div>
 </div>
 
 <!-- TRACKER -->
@@ -221,11 +219,11 @@
   <div class="wrap">
     <div class="tracker">
       <div class="meta">Actualizado al 17 de diciembre de 2026</div>
-      <div class="big">65</div>
+      <div class="big">64</div>
       <div class="cap">autoridades que dejaron su cargo<br class="mbr"> en el gobierno de José Antonio Kast</div>
       <div class="strip">
         <div><div class="sn">5</div><div class="sl">ministros</div></div>
-        <div><div class="sn">10</div><div class="sl">subsecretarios</div></div>
+        <div><div class="sn">9</div><div class="sl">subsecretarios</div></div>
         <div><div class="sn">47</div><div class="sl">seremis</div></div>
         <div><div class="sn">3</div><div class="sl">delegados</div></div>
         <div><div class="sn" id="avgDias">—</div><div class="sl"><span class="nowrap">días de gobierno</span><br class="mbr"> por salida</div></div>
@@ -409,7 +407,6 @@ const D = [
   {n:"José Francisco Lagos", tipo:"Subsecretario", sexo:"m", terr:"Nacional", min:"Segegob", fecha:"21 oct", sk:1021, jud:false, motivo:"No informadas", razon:"El Presidente aceptó su renuncia al nombrar a Gonzalo Arenas como nuevo subsecretario. Arenas fue ascendido a ministro de la Segegob el 9 de diciembre", medio:"La Tercera", url:"https://www.latercera.com/politica/noticia/presidente-kast-designa-a-gonzalo-arenas-como-subsecretario-de-la-secretaria-general-de-gobierno/"},
   {n:"Ronald Ruf", tipo:"Seremi", terr:"Biobío", min:"Hacienda", fecha:"19 oct", sk:1019, jud:false, sexo:"m", motivo:"No informadas", razon:"Renuncia voluntaria por motivos personales. Se hará efectiva el 30 de octubre", medio:"Diario Concepción", url:"https://www.diarioconcepcion.cl/politica/2026/10/19/renuncia-seremi-de-hacienda-biobio.html"},
   {n:"Tomás Rau", tipo:"Ministra", sexo:"m", terr:"Nacional", min:"Trabajo", fecha:"17 dic", sk:1217, jud:false, motivo:"Cuestionamiento de gestión", razon:"El Presidente aceptó su renuncia en medio de la crisis de desempleo, los desencuentros con el ministro de Hacienda, Jorge Quiroz, y la presión de parlamentarios oficialistas por un IFE para cesantes", medio:"La Tercera", url:"https://www.latercera.com/politica/noticia/kast-acepta-renuncia-de-rau-al-ministerio-del-trabajo-en-medio-de-crisis-de-desempleo/"},
-  {n:"Natalia Aguilar", tipo:"Subsecretario", sexo:"f", terr:"Nacional", min:"Vivienda", fecha:"9 dic", sk:1209, jud:false, motivo:"Cambio dentro del gobierno", razon:"Cambio de puesto. Removida de Vivienda, donde era subsecretaria y subrogaba la cartera tras la salida de Poduje. Asumió como subsecretaria de la Segegob, vacante tras el ascenso de Gonzalo Arenas a ministro. Su reemplazante informada en Vivienda, Juana Nazal, no llegó a asumir por un posible conflicto de interés, y el cargo queda en subrogancia", medio:"The Clinic", url:"https://www.theclinic.cl/2026/12/10/filtraciones-fallas-constructivas-y-conflictos-judiciales-los-cuestionamientos-que-arrastra-oval-la-empresa-donde-trabajo-juana-nazal-que-evito-que-llegara-al-minvu/"},
   {n:"Juan Pablo Mellado", tipo:"Delegado Provincial", terr:"Biobío", terrLabel:"Biobío (Provincia de Biobío)", min:"Interior", fecha:"4 dic", sk:1204, jud:false, sexo:"m", motivo:"Cambio dentro del gobierno", razon:"Cambio de puesto. Dejó la delegación provincial para asumir como delegado presidencial regional del Biobío, cargo que subrogaba desde el 30 de octubre", medio:"Diario Concepción", url:"https://www.diarioconcepcion.cl/politica/2026/12/04/juan-pablo-mellado-delegado-presidencial-biobio.html"},
   {n:"Iván Poduje", tipo:"Ministra", sexo:"m", terr:"Nacional", min:"Vivienda", fecha:"4 dic", sk:1204, jud:false, motivo:"Conflictos internos", razon:"El Presidente le pidió la renuncia tras criticar públicamente las cifras de ejecución presupuestaria de la Dipres y a su director, José Pablo Gómez. Lo reemplaza Guillermo Rolando", medio:"Radio Biobío", url:"https://www.biobiochile.cl/noticias/nacional/chile/2026/12/04/presidente-kast-remueve-a-ivan-poduje-del-minvu-tras-nueva-polemica-con-la-dipres.shtml"},
   {n:"Francisco Meza", tipo:"Seremi", terr:"Arica y Parinacota", min:"Vivienda", fecha:"2 dic", sk:1202, jud:false, sexo:"m", motivo:"Cambio dentro del gobierno", razon:"Cambio de puesto. Dejó la seremi para asumir como director regional del Serviu, nombrado vía Alta Dirección Pública", medio:"FronteraNorte", url:"https://www.fronteranorte.cl/2026/12/06/francisco-meza-asume-por-tercera-vez-la-direccion-del-serviu-arica-y-parinacota-tras-concurso-de-alta-direccion-publica/"},
@@ -536,25 +533,6 @@ render();
 // "UN CAMBIO CADA X DÍAS" y "SIN CAMBIOS" — ambos en vivo, recalculados cada segundo contra la hora actual.
 // Actualizar ÚLTIMO_CAMBIO (fecha y hora) cada vez que se agregue una salida nueva a D.
 const INICIO_GOBIERNO=new Date(2026,2,11); // 11 mar 2026, asunción del gobierno
-// Cuenta regresiva del cambio de gabinete (hora de Chile)
-(function(){
-  const el=document.getElementById('alertClock');
-  if(!el) return;
-  const meta=new Date('2026-12-18T08:00:00-03:00').getTime();
-  const dos=n=>String(n).padStart(2,'0');
-  function tic(){
-    const s=Math.floor((meta-Date.now())/1000);
-    if(s<=0){
-      el.hidden=true;
-      document.getElementById('alertText').innerHTML='<b>ALERTA: CAMBIO DE GABINETE EN PROCESO</b>';
-      return;
-    }
-    el.hidden=false;
-    el.innerHTML='⏱ Faltan '+dos(Math.floor(s/3600))+'<small>hrs</small> '+dos(Math.floor(s/60)%60)+'<small>min</small> '+dos(s%60)+'<small>seg</small>';
-    setTimeout(tic,1000);
-  }
-  tic();
-})();
 const ULTIMO_CAMBIO=new Date(2026,11,17,10,7,0); // 17 dic 2026, 10:07 — salida ministro del Trabajo (Rau)
 const totalCambios=D.filter(d=>d.sk>0).length;
 function tickCounter(){
@@ -580,6 +558,11 @@ builderToggle.addEventListener('click', ()=>{
   const show=builderBody.hidden;
   builderBody.hidden=!show;
   builderToggle.setAttribute('aria-expanded', show?'true':'false');
+});
+document.getElementById('methodLink').addEventListener('click', e=>{
+  e.preventDefault();
+  if(builderBody.hidden) builderToggle.click();
+  builderToggle.scrollIntoView({behavior:'smooth', block:'start'});
 });
 // Secciones largas: cerradas por defecto, con botón para abrirlas
 function bindSecToggle(btnId, bodyId, txtId, nombre){
