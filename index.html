@@ -97,6 +97,25 @@
   .ct-note{font-size:12px;color:var(--mid);margin-top:14px}
 
   /* ===== BUILDER ===== */
+  .gab-sec{padding:16px 0 0}
+  .gab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+  .gab-t{margin:0;font-size:24px;line-height:1.2;color:var(--indigo);text-align:center}
+  .gab-sub{font-size:12px;color:var(--mid);text-align:center;margin:4px 0 8px}
+  .gab-row{display:flex;gap:16px;border-top:1px solid var(--lav);padding:14px 0 6px}
+  .gab-d{width:120px;flex:none;padding-top:36px}
+  .gab-d b{display:block;color:var(--indigo);font-size:14px}
+  .gab-d span{font-size:12.5px;color:var(--mid)}
+  .gab-movs{display:flex;flex-wrap:wrap;gap:12px 30px;flex:1}
+  .gab-c{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);text-align:center;margin-bottom:6px}
+  .gab-p{display:flex;align-items:flex-start;justify-content:center;gap:4px}
+  .gab-h{display:flex;flex-direction:column;align-items:center;width:76px}
+  .gab-f{width:72px;height:72px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e6e6ea;border:2px solid #cfcfd8;color:#6d6d7a;font-weight:700;font-size:14px}
+  .gab-f img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+  .entra .gab-f{background:var(--lav);border-color:var(--indigo);color:var(--indigo)}
+  .entra .gab-f img{filter:none}
+  .gab-n{font-size:11.5px;margin-top:4px;color:var(--ink);text-align:center;line-height:1.2}
+  .gab-a{line-height:76px;color:var(--mid);font-weight:700}
+  @media (max-width:640px){.gab{padding:18px 12px}.gab-row{flex-direction:column;gap:10px}.gab-d{width:auto;padding-top:0;display:flex;gap:8px;align-items:baseline;justify-content:center}.gab-movs{justify-content:center;gap:14px 12px}.gab-t{font-size:20px}.gab-h{width:62px}.gab-f{width:56px;height:56px}.gab-a{line-height:60px}}
   .builder-sec{padding:40px 0 14px}
   .builder-toggle{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;font-family:'Archivo Narrow',system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:15px;color:#fff;background:var(--indigo);border:none;border-radius:10px;padding:16px 22px;cursor:pointer;transition:.15s}
   .builder-toggle:hover{background:var(--indigo-2)}
@@ -210,9 +229,6 @@
   </div>
 </header>
 
-<div class="method-bar">
-  <div class="wrap"><b>Cómo contamos.</b> Ministros, subsecretarios, seremis y delegados que dejaron su cargo, incluidos los cambios de puesto a un cargo de distinto rango y los nombramientos oficiales que se cayeron. No cuenta quien conserva su cargo principal (Claudio Alvarado dejó la Segegob, pero sigue en Interior; Daniel Mas dejó Economía, pero sigue en Minería), ni quien pasa a otro cargo de igual rango (Ximena Rincón, de Energía a Economía; Natalia Aguilar, de la Subsecretaría de Vivienda a la de la Segegob), ni quien solo figura en trascendidos: Juana Nazal, informada por la prensa para Vivienda, nunca fue oficializada. Cada caso enlaza a su fuente. <a href="#builderToggle" id="methodLink">Arma tu propio conteo ↓</a></div>
-</div>
 
 <!-- TRACKER -->
 <header class="hero">
@@ -241,6 +257,61 @@
     </div>
   </div>
 </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="method-bar">
+  <div class="wrap"><b>Cómo contamos.</b> Ministros, subsecretarios, seremis y delegados que dejaron su cargo, incluidos los cambios de puesto a un cargo de distinto rango y los nombramientos oficiales que se cayeron. No cuenta quien conserva su cargo principal (Claudio Alvarado dejó la Segegob, pero sigue en Interior; Daniel Mas dejó Economía, pero sigue en Minería), ni quien pasa a otro cargo de igual rango (Ximena Rincón, de Energía a Economía; Natalia Aguilar, de la Subsecretaría de Vivienda a la de la Segegob), ni quien solo figura en trascendidos: Juana Nazal, informada por la prensa para Vivienda, nunca fue oficializada. Cada caso enlaza a su fuente. <a href="#builderToggle" id="methodLink">Arma tu propio conteo ↓</a></div>
+</div>
+
+<!-- GABINETE -->
+<section class="gab-sec">
+  <div class="wrap">
+    <div class="gab">
+      <h2 class="gab-t">4 cambios de gabinete en 9 meses</h2>
+      <div class="gab-sub">En gris sale de la cartera, en color entra</div>
+      <div class="gab-row">
+        <div class="gab-d"><b>1° cambio</b><span>19 de mayo</span></div>
+        <div class="gab-movs">
+          <div class="gab-m" aria-label="Seguridad: sale Steinert, entra Arrau"><div class="gab-c">Seguridad</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/steinert.png" alt="" loading="lazy"></span><span class="gab-n">Steinert</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/arrau.jpg" alt="" loading="lazy"></span><span class="gab-n">Arrau</span></span></div></div>
+          <div class="gab-m" aria-label="Segegob: sale Sedini, entra Alvarado"><div class="gab-c">Segegob</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/sedini.jpg" alt="" loading="lazy"></span><span class="gab-n">Sedini</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/alvarado.png" alt="" loading="lazy"></span><span class="gab-n">Alvarado</span></span></div></div>
+          <div class="gab-m" aria-label="Obras Públicas: sale Arrau, entra De Grange"><div class="gab-c">Obras Públicas</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/arrau.jpg" alt="" loading="lazy"></span><span class="gab-n">Arrau</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/degrange.png" alt="" loading="lazy"></span><span class="gab-n">De Grange</span></span></div></div>
+        </div>
+      </div>
+      <div class="gab-row">
+        <div class="gab-d"><b>2° cambio</b><span>14 de agosto</span></div>
+        <div class="gab-movs">
+          <div class="gab-m" aria-label="Deporte: sale Duco, entra Riveros"><div class="gab-c">Deporte</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/duco.jpg" alt="" loading="lazy"></span><span class="gab-n">Duco</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/riveros.png" alt="" loading="lazy"></span><span class="gab-n">Riveros</span></span></div></div>
+        </div>
+      </div>
+      <div class="gab-row">
+        <div class="gab-d"><b>3° cambio</b><span>9 de diciembre</span></div>
+        <div class="gab-movs">
+          <div class="gab-m" aria-label="Vivienda: sale Poduje, entra Rolando"><div class="gab-c">Vivienda</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/poduje.jpg" alt="" loading="lazy"></span><span class="gab-n">Poduje</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/rolando.png" alt="" loading="lazy"></span><span class="gab-n">Rolando</span></span></div></div>
+          <div class="gab-m" aria-label="Segegob: sale Alvarado, entra Arenas"><div class="gab-c">Segegob</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/alvarado.png" alt="" loading="lazy"></span><span class="gab-n">Alvarado</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/arenas.jpg" alt="" loading="lazy"></span><span class="gab-n">Arenas</span></span></div></div>
+        </div>
+      </div>
+      <div class="gab-row">
+        <div class="gab-d"><b>4° cambio</b><span>18 de diciembre</span></div>
+        <div class="gab-movs">
+          <div class="gab-m" aria-label="Trabajo: sale Rau, entra Schalper"><div class="gab-c">Trabajo</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/rau.png" alt="" loading="lazy"></span><span class="gab-n">Rau</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/schalper.jpg" alt="" loading="lazy"></span><span class="gab-n">Schalper</span></span></div></div>
+          <div class="gab-m" aria-label="Economía: sale Mas, entra Rincón"><div class="gab-c">Economía</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/mas.jpg" alt="" loading="lazy"></span><span class="gab-n">Mas</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/rincon.jpg" alt="" loading="lazy"></span><span class="gab-n">Rincón</span></span></div></div>
+          <div class="gab-m" aria-label="Energía: sale Rincón, entra Ramírez"><div class="gab-c">Energía</div><div class="gab-p"><span class="gab-h"><span class="gab-f"><img src="img/gabinete/rincon.jpg" alt="" loading="lazy"></span><span class="gab-n">Rincón</span></span><span class="gab-a" aria-hidden="true">→</span><span class="gab-h entra"><span class="gab-f"><img src="img/gabinete/ramirez.png" alt="" loading="lazy"></span><span class="gab-n">Ramírez</span></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- BUILDER -->
 <section class="builder-sec">
